@@ -36,7 +36,13 @@ def main() -> int:
         return 0
 
     try:
-        request = urllib.request.Request(args.remote_url, headers={"User-Agent": "ming-app-promo-video-update-check"})
+        request = urllib.request.Request(
+            args.remote_url,
+            headers={
+                "User-Agent": "ming-app-promo-video-update-check",
+                "Cache-Control": "no-cache",
+            },
+        )
         with urllib.request.urlopen(request, timeout=args.timeout) as response:
             remote_text = response.read(128).decode("utf-8").strip()
         remote = parse_version(remote_text)
@@ -46,8 +52,15 @@ def main() -> int:
 
     if remote > local:
         print(f"SKILL_UPDATE_AVAILABLE|local={local_text}|latest={remote_text}|repository={REPOSITORY}")
-    else:
+    elif remote == local:
         print(f"SKILL_UP_TO_DATE|local={local_text}|latest={remote_text}")
+    else:
+        print(
+            "SKILL_LOCAL_NEWER"
+            f"|local={local_text}"
+            f"|latest={remote_text}"
+            f"|repository={REPOSITORY}"
+        )
     return 0
 
 

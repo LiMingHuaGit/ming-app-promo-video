@@ -8,7 +8,7 @@
 - Creator: Ming
 - Source reference: Derived from the approved betterMeAndCat horizontal r12 and vertical r6 Remotion productions and the user-provided nine-scene Excalidraw storyboard.
 - Repository: https://github.com/LiMingHuaGit/ming-app-promo-video
-- Version: 1.1.1
+- Version: 1.1.2
 - Checked on: 2026-11-30
 
 ## Evidence

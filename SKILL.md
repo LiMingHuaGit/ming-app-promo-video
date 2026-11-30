@@ -2,7 +2,7 @@
 name: ming-app-promo-video
 description: Build a polished 16:9 or 9:16 Remotion app-promo video from a user-supplied portrait screen recording, app icon, approved copy, and optional audio or character assets. Use for 3D-phone product films like the betterMeAndCat horizontal or vertical promo; do not use for generic non-app videos.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Ming App Promo Video
@@ -18,6 +18,8 @@ python3 "$SKILL_DIR/scripts/check_skill_update.py"
 ```
 
 If it prints `SKILL_UPDATE_AVAILABLE`, tell the user the installed and latest versions plus the repository URL before continuing. Do not update automatically. If the online check is skipped, state that briefly only when it affects confidence; do not block the task.
+
+If it prints `SKILL_LOCAL_NEWER`, do not suggest a downgrade. The public raw file may still be propagating or the installed source may contain unpublished work; mention it only when relevant to the task.
 
 Then run:
 
