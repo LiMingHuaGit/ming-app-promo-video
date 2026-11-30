@@ -1,0 +1,10 @@
+{
+  "name": "ming-app-promo-video",
+  "short_name": "App Promo Skill",
+  "description": "Open-source Agent Skill for cinematic 3D app promo videos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f4",
+  "theme_color": "#ff4f8b",
+  "icons": []
+}

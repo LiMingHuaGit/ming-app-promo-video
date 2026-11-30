@@ -7,7 +7,7 @@
 - Group prefix: ming-
 - Creator: Ming
 - Source reference: Derived from the approved betterMeAndCat horizontal r12 and vertical r6 Remotion productions and the user-provided nine-scene Excalidraw storyboard.
-- Repository: https://github.com/LiMingHuaGit/ming-app-promo-video (private backup mirror)
+- Repository: https://github.com/LiMingHuaGit/ming-app-promo-video
 - Checked on: 2026-11-30
 
 ## Evidence
@@ -26,4 +26,4 @@
 - Mode selection now immediately presents the canonical six-group recording checklist and explains how those sources map into the nine edited storyboard beats.
 - Merged one- or two-file recordings now have a preserved-source split workflow with precise clips, a manifest and a compressed user-visible result sheet.
 - The user confirmed that this Skill references and draws inspiration from [Leonxlnx/claude-launchvideo](https://github.com/Leonxlnx/claude-launchvideo); thanks to its author and contributors for sharing the project. This is an acknowledgement, not the Skill's installation or maintenance source.
-- A private GitHub backup mirror was created for disaster recovery; the Skill remains a user-created local cc-switch source rather than a GitHub-imported Skill.
+- A public open-source GitHub repository now mirrors the maintained local Skill; the installed cc-switch entry remains a user-created local source rather than a GitHub import.

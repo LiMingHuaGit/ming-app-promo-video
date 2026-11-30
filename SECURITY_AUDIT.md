@@ -1,7 +1,7 @@
 # Security and Privacy Audit
 
 - Audit date: 2026-11-30
-- Intended visibility: Private GitHub backup
+- Intended visibility: Public open-source GitHub repository
 - Scope: Skill instructions, scripts, references, Remotion source, lockfile, demo media, images, audio, storyboard, and 3D model
 
 ## Results
@@ -17,8 +17,8 @@
 
 ## Residual risks
 
-- The repository bundles product recordings, an App icon, cat animation assets, audio, and a 3D phone model. These are not credential leaks, but their redistribution rights must be confirmed before changing the repository from private to public.
-- The repository has no declared repository-wide public license. Keep it private unless the owner chooses a license and confirms all bundled assets are compatible with that license.
+- Source code, scripts, Skill instructions and reusable templates are published under the MIT License. Bundled demo media and branding are documented separately in `ASSET_NOTICE.md`.
+- The previously undocumented cat-meow MP3 was replaced before publication by the deterministic synthetic asset generated from `generate_cat_meow.py`, removing that external audio provenance risk.
 - The Skill acknowledges and draws inspiration from `Leonxlnx/claude-launchvideo`, which is published under the MIT License. The acknowledgement is a conceptual/reference attribution, not a claim that this Skill was installed from that repository.
 - Scripts that accept output directories can write generated files to user-selected locations. Review command arguments before running them on untrusted plans or paths.
 

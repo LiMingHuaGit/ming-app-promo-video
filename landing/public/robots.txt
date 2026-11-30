@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ming-app-promo-video.liminghua.fyi/sitemap.xml

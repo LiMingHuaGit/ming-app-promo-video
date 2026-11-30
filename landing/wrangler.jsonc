@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ming-app-promo-video-site",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "ming-app-promo-video.liminghua.fyi",
+      "custom_domain": true
+    }
+  ]
+}
