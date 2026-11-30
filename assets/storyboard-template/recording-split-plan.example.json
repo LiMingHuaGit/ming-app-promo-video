@@ -1,0 +1,19 @@
+{
+  "source": "/absolute/path/merged-app-recording.mp4",
+  "segments": [
+    {
+      "id": "home",
+      "label": "Home / primary page",
+      "start": 0.0,
+      "end": 5.2,
+      "purpose": "Opening reveal, stable home hold and overview source"
+    },
+    {
+      "id": "feature-1",
+      "label": "Core feature 1",
+      "start": 5.2,
+      "end": 11.8,
+      "purpose": "First complete product action"
+    }
+  ]
+}

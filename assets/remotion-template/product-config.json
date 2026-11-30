@@ -1,0 +1,10 @@
+{
+  "mode": "demo",
+  "catElements": true,
+  "appName": "betterMeAndCat",
+  "tagline": "A little more cat in every day.",
+  "appIcon": "brand/appicon-real.png",
+  "soundEffects": {
+    "catMeow": true
+  }
+}

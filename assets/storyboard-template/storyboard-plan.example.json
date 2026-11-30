@@ -1,0 +1,67 @@
+{
+  "app_name": "LedgerFlow",
+  "document_language": "zh-Hans",
+  "video_language": "en",
+  "aspect_ratio": "16:9",
+  "phone_labels": [
+    "Overview",
+    "Budget",
+    "Insights",
+    "Goals",
+    "Overview",
+    "Check-in",
+    "Progress",
+    "Overview",
+    "Transactions",
+    "Day",
+    "Week",
+    "Month",
+    "Year",
+    "Actions",
+    "Overview"
+  ],
+  "scenes": [
+    {
+      "number": 1,
+      "description": "展示产品首页，手机居中并以斜角进入后摆正"
+    },
+    {
+      "number": 2,
+      "description": "复制出四个屏幕，概览预算、洞察、目标和首页"
+    },
+    {
+      "number": 3,
+      "description": "四个屏幕合一，回到产品首页"
+    },
+    {
+      "number": 4,
+      "description": "放大到核心记录操作，展示一次快速记账",
+      "display_text": "Quick entry"
+    },
+    {
+      "number": 5,
+      "description": "手机与文字向左交接，展示预算提醒与消费分类",
+      "display_text": "Stay on budget"
+    },
+    {
+      "number": 6,
+      "description": "手机与文字反向交接，聚焦图表细节后缩回完整页面",
+      "display_text": "See the pattern"
+    },
+    {
+      "number": 7,
+      "description": "手机拉远并展示日、周、月、年四个进度维度",
+      "display_text": "Progress over time"
+    },
+    {
+      "number": 8,
+      "description": "四屏合一，展示可执行建议与快捷操作",
+      "display_text": "Take action"
+    },
+    {
+      "number": 9,
+      "description": "回到首页，显示应用名称、图标与正式标语",
+      "display_text": "LedgerFlow"
+    }
+  ]
+}
