@@ -68,40 +68,33 @@ check_command ffprobe "video and audio validation are blocked" "$ffmpeg_install"
 if command -v python3 >/dev/null 2>&1; then
   python_available=1
   python_command="$(command -v python3)"
-  python_requirement=OPTIONAL
-  (( generated_audio || product_mode )) && python_requirement=REQUIRED
-  report "$python_requirement" "python3=OK" "$(python3 --version 2>&1) $python_command"
+  report REQUIRED "python3=OK" "$(python3 --version 2>&1) $python_command"
 else
   python_install="manual"
   (( brew_available )) && python_install="brew install python"
-  if (( generated_audio || product_mode )); then
-    report REQUIRED "python3=MISSING" "impact=product configuration, music recommendation or procedural generation is blocked; install=$python_install"
-    required_missing=$((required_missing + 1))
-  else
-    report OPTIONAL "python3=MISSING" "impact=procedural music and deep sync/peak QA are unavailable; install=$python_install"
-    optional_missing=$((optional_missing + 1))
-  fi
+  report REQUIRED "python3=MISSING" "impact=demo/product soundtrack generation and audio QA are blocked; install=$python_install"
+  required_missing=$((required_missing + 1))
 fi
 
 if (( python_available )); then
-  if "$python_command" -c 'import numpy, scipy, soundfile' >/dev/null 2>&1; then
+  if "$python_command" -c 'import numpy, scipy, soundfile, pyloudnorm' >/dev/null 2>&1; then
     audio_qa_python="$python_command"
   elif command -v conda >/dev/null 2>&1; then
     conda_base="$(conda info --base 2>/dev/null || true)"
-    if [[ -n "$conda_base" && -x "$conda_base/bin/python3" ]] && "$conda_base/bin/python3" -c 'import numpy, scipy, soundfile' >/dev/null 2>&1; then
+    if [[ -n "$conda_base" && -x "$conda_base/bin/python3" ]] && "$conda_base/bin/python3" -c 'import numpy, scipy, soundfile, pyloudnorm' >/dev/null 2>&1; then
       audio_qa_python="$conda_base/bin/python3"
     fi
   fi
 
   if [[ -n "$audio_qa_python" ]]; then
-    report OPTIONAL "audio-qa=OK" "numpy scipy soundfile via $audio_qa_python"
+    report REQUIRED "audio-qa=OK" "numpy scipy soundfile pyloudnorm via $audio_qa_python"
   else
-    pip_install="python3 -m pip install numpy scipy soundfile"
+    pip_install="python3 -m pip install numpy scipy soundfile pyloudnorm"
     if ! python3 -m pip --version >/dev/null 2>&1; then
       pip_install="install pip, then numpy scipy soundfile"
     fi
-    report OPTIONAL "audio-qa=MISSING" "impact=render continues but sync/true-peak analysis is skipped; install=$pip_install"
-    optional_missing=$((optional_missing + 1))
+    report REQUIRED "audio-qa=MISSING" "impact=canonical demo generation, hum rejection, sync and true-peak QA are blocked; install=$pip_install"
+    required_missing=$((required_missing + 1))
   fi
 fi
 

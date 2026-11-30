@@ -51,11 +51,11 @@ Prefer replacing page names, feature content, headlines and brand lockup while p
 
 Use `scripts/scaffold_project.sh <destination>` to copy the Remotion/Three.js starter from `assets/remotion-template/`. Use `scripts/prepare_recording.sh <recording> <project>` to retain the source video and extract deterministic numbered PNG frames.
 
-The template contains the production-proven 3D phone renderer, horizontal and vertical compositions, fixed top-chrome screen-slide shader, white/silver flowing-dither shader, render pipelines and validation scripts. It also contains a low-resolution demo recording, Mine-page recording, demo icon/music, the optional Siamese-cat opening hook and meow. `scaffold_project.sh` materializes numbered PNG frames automatically, so either composition can render before the user supplies replacement assets.
+The template contains the production-proven 3D phone renderer, horizontal and vertical compositions, fixed top-chrome screen-slide shader, white/silver flowing-dither shader, render pipelines and validation scripts. It also contains low-resolution main/Mine demo recordings, a demo icon, deterministic music-generation code and cues, the optional Siamese-cat opening hook and meow. `scaffold_project.sh` materializes numbered PNG frames and regenerates the soundtrack automatically, so either composition can render before the user supplies replacement assets.
 
-The default soundtrack remains the fixed bundled `demo-soundtrack.mp3`. When the user requests generated music or a different procedural style, read [references/audio-generation.md](references/audio-generation.md) and use the bundled Python generator and presets.
+Demo reproduction regenerates the approved betterCatAndMe soundtrack from the maintained Tessel synthesis code, cue map and seed; it never copies a bundled reference WAV. Product mode defaults to a freshly generated deterministic soundtrack chosen from the App-specific recommendation. Read [references/audio-generation.md](references/audio-generation.md) before product rendering or whenever music changes.
 
-For every user-product video, before rendering begins, tell the user in `document_language` that the default is the bundled `demo-soundtrack.mp3` and that a new deterministic background track can be generated. Run `scripts/recommend_audio_style.py` with the app name and description, then localize its rationale and present the recommended preset, BPM, scale, energy, drum level, lead level and stereo width. This is non-blocking: continue with the demo soundtrack unless the user explicitly selects generated music. Never switch to generated music silently.
+For every user-product video, run `scripts/recommend_audio_style.py` with the app name and description, then localize its rationale and present the generated default's preset, BPM, scale, energy, drum level, lead level and stereo width. Use supplied music only when the user explicitly selects it. Every preview and final render must refresh `public/audio/soundtrack.wav` from `audio-style.json`; never reuse a stale rendered WAV.
 
 Choose the format before editing:
 
@@ -69,12 +69,12 @@ Read [references/production-workflow.md](references/production-workflow.md) befo
 1. Write a current-version `SPEC.md` with exact copy, timing, page/frame map, supplied assets, sound cues and must-haves.
 2. Audit the recording through compressed contact sheets. When one or two files combine several features, split them into reviewed feature clips and display the split result before mapping real source frames to Home, feature pages, calendar/recap states and the ending.
 3. Create and open the user-specific Excalidraw storyboard before implementing the first video preview. Treat it as the visual contract for the current revision.
-4. Configure demo/product behavior with `scripts/configure_product.py`, report its soundtrack default and generated-music recommendation to the user, then adapt the video storyboard matching the chosen aspect ratio. Demo mode retains cats; an obviously non-cat product removes them automatically.
+4. Configure demo/product behavior with `scripts/configure_product.py`, report its generated soundtrack default and parameters to the user, then adapt the video storyboard matching the chosen aspect ratio. Demo mode retains cats and regenerates the canonical soundtrack from code with seed `7` and `audio-demo-cues.json`; an obviously non-cat product removes them automatically.
 5. Keep the supplied recording inside the 3D phone. Do not redraw, recolour or invent app UI.
 6. Keep phone pages neutral white. Apply palette/background treatment only to the outer stage.
 7. Drive every move from `useCurrentFrame()`. Page changes use left/up slides when they support the spatial logic; use a direct cut when screen motion would conflict with device motion.
 8. Keep the status bar and Dynamic Island fixed during body slides. Crossfade top chrome in place only when the incoming state is genuinely different.
-9. Add music/effects only from supplied, explicitly approved or user-selected generated assets. Keep sound effects separate from background music. Mix to 48 kHz stereo AAC, true peak at or below −1 dBTP.
+9. Add music/effects only from supplied, explicitly approved or configured generated assets. Keep sound effects separate from background music. Before each render, force-refresh the selected source and reject a product soundtrack whose dominant frequency, spectrum and level remain nearly static across the film. Mix to 48 kHz stereo AAC, true peak at or below −1 dBTP.
 
 ## 6. Review and deliver
 
@@ -83,6 +83,7 @@ Read [references/production-workflow.md](references/production-workflow.md) befo
 - Fix continuity, readability, safe-area and screen-chrome issues before the HD render.
 - Render each accepted revision to a new filename. Never overwrite the last approved version.
 - Validate resolution, fps, duration, audio presence, sync and peak. Record evidence in `VERIFY.md`.
+- Record background-music variation QA in `VERIFY.md`; a persistent static tonal hum blocks a product render.
 - Archive the final video, preview, spec, verification, copy list, source project and only the assets actually used.
 
 For exact approved examples:

@@ -250,9 +250,8 @@ def main() -> int:
             print(f"{name}: {preset.get('description', '')}")
         return 0
 
-    if config.get("source", "demo") == "demo" and not args.preset:
-        print("AUDIO_SOURCE_DEMO|unchanged=public/demo-recordings/demo-soundtrack.mp3")
-        return 0
+    if config.get("source", "generated") != "generated" and not args.preset:
+        raise SystemExit("audio-style.json must use source=generated")
 
     settings = dict(config.get("generated", {}))
     preset_name = args.preset or settings.get("preset", "warm-playful")

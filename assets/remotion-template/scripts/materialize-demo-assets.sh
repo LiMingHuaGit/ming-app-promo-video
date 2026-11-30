@@ -107,26 +107,11 @@ materialize_frames \
   95 \
   mine
 
-audio_source="demo"
-if [[ -f "$PROJECT_ROOT/audio-style.json" ]] && grep -Eq '"source"[[:space:]]*:[[:space:]]*"generated"' "$PROJECT_ROOT/audio-style.json"; then
-  if ! command -v python3 >/dev/null; then
-    echo "audio-style.json requests generated music, but python3 is unavailable" >&2
-    exit 1
-  fi
-  audio_source="generated"
+if ! command -v python3 >/dev/null; then
+  echo "python3 is required to generate the soundtrack" >&2
+  exit 1
 fi
 
-if [[ ! -f "$PROJECT_ROOT/public/audio/soundtrack.wav" && "$audio_source" == "generated" ]]; then
-  python3 "$PROJECT_ROOT/scripts/generate_soundtrack.py" \
-    --config "$PROJECT_ROOT/audio-style.json" \
-    --output "$PROJECT_ROOT/public/audio/soundtrack.wav" \
-    --force
-elif [[ ! -f "$PROJECT_ROOT/public/audio/soundtrack.wav" ]]; then
-  mkdir -p "$PROJECT_ROOT/public/audio"
-  "$FFMPEG_BIN" -hide_banner -loglevel error -y \
-    -i "$PROJECT_ROOT/public/demo-recordings/demo-soundtrack.mp3" \
-    -ar 48000 -ac 2 -c:a pcm_s16le \
-    "$PROJECT_ROOT/public/audio/soundtrack.wav"
-fi
+python3 "$PROJECT_ROOT/scripts/prepare_soundtrack.py"
 
-printf 'DEMO_ASSETS_READY|main=950|mine=95|audio=%s\n' "$audio_source"
+printf 'DEMO_ASSETS_READY|main=950|mine=95|audio=demo-canonical-regenerated\n'

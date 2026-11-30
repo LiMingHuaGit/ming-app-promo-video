@@ -45,7 +45,7 @@ Reusable assets bundled in the template:
 - `public/audio/cat-meow-r9.mp3`
 - `public/demo-recordings/main-ui-demo.mp4` — low-resolution packed UI recording containing only the 950 main frames referenced by either composition.
 - `public/demo-recordings/mine-ui-demo.mp4` — low-resolution final Mine-page recording.
-- `public/demo-recordings/demo-soundtrack.mp3` and `public/brand/appicon-real.png` — render-ready demo fallbacks.
+- The code-generated canonical soundtrack and `public/brand/appicon-real.png` — render-ready demo fallbacks. The WAV itself is not bundled; scaffolding and every render regenerate it.
 
 The scaffold materializes demo MP4s into the numbered PNG paths expected by the storyboards. These thumbnails are for immediate reproduction and structural QA, not final visual fidelity.
 

@@ -103,7 +103,7 @@ The Skill will report missing dependencies and materials before editing or rende
 
 - **Demo reproduction** keeps the yarn-and-cat opening, cat widgets, meow, demo icon, demo copy, and bundled soundtrack.
 - **Product mode** uses the supplied branding and recordings. If cats are not genuinely part of the product, the Skill removes mascot visuals, cat-only copy/widgets, meow audio, and the demo icon automatically.
-- The default background track is `demo-soundtrack.mp3`. Before a product render, the Skill also recommends an optional generated-music preset based on the app description.
+- The quick demo regenerates the approved betterCatAndMe soundtrack from deterministic synthesis code, cue data and seed `7`; product mode generates an App-specific preset. Every render refreshes the soundtrack and rejects persistent static tonal hum.
 
 Read [product-mode.md](./references/product-mode.md) and [audio-generation.md](./references/audio-generation.md) for the maintained behavior.
 

@@ -40,7 +40,7 @@ If the product has fewer than three real feature flows, adapt or combine beats r
 
 ## Optional materials
 
-- Supplied music or a request to generate music; otherwise `demo-soundtrack.mp3` remains the default.
+- Supplied music when explicitly requested; otherwise the Skill generates the configured preset.
 - Approved sound effects.
 - Mascot/character animation and character audio only when they belong to the product.
 - Background-motion references, product website or visual direction.

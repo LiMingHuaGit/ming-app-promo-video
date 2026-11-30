@@ -8,11 +8,11 @@ Demo assets are a reproduction fixture, not a default brand kit for unrelated pr
 
 - `public/demo-recordings/main-ui-demo.mp4` — 950 packed frames, 184 × 400, 60 fps. It contains only the main-recording frames referenced by the horizontal or vertical storyboard.
 - `public/demo-recordings/mine-ui-demo.mp4` — 95 frames, 184 × 400, 60 fps. Used by the vertical ending.
-- `public/demo-recordings/demo-soundtrack.mp3` — synthetic 33-second fallback track.
+- `audio-style.json`, `audio-demo-cues.json` and `scripts/generate_demo_soundtrack.py` — regenerate the approved 33-second betterCatAndMe soundtrack from code during scaffolding and rendering.
 - `public/brand/appicon-real.png` — 256 px demo icon.
 - The exact cat action frames referenced by both storyboards and the approved meow effect.
 
-The recordings are thumbnail-quality reproductions, not source-quality marketing assets. The fixed demo soundtrack remains the default even though an optional Python generator is bundled.
+The recordings are thumbnail-quality reproductions, not source-quality marketing assets. The quick-reproduction soundtrack is synthesized with the maintained Tessel-derived code, cue map and seed `7`; no canonical WAV is bundled. It is refreshed before every render and checked against its normalized PCM fingerprint.
 
 ## Scaffold behavior
 
@@ -22,19 +22,19 @@ That script:
 
 1. extracts and remaps 950 packed frames to their original sparse names under `public/ui/frames/`;
 2. extracts the ending demo to `public/ui/user-recordings/mine/000001.png` through `000095.png`;
-3. creates `public/audio/soundtrack.wav` from the bundled synthetic demo track by default, or from the selected Python preset when `audio-style.json` explicitly sets `source` to `generated`;
+3. creates `public/audio/soundtrack.wav` from the canonical demo generator, cue map and seed, or from the selected product preset when `audio-style.json` sets `source` to `generated`;
 4. writes `.demo-assets` markers so replacement is safe and deterministic.
 
 After scaffolding, either render script can run immediately.
 
-The render scripts always validate video dimensions, frame rate, duration and audio presence. They run sync/true-peak analysis when `numpy`, `scipy` and `soundfile` are available; otherwise they keep the rendered video and print an explicit warning with `requirements.txt` as the remedy.
+The render scripts always validate video dimensions, frame rate, duration and audio presence. Canonical demo synthesis and sync/true-peak analysis require `numpy`, `scipy`, `soundfile` and `pyloudnorm`.
 
 ## Replacing the demo
 
 - Run the skill's `prepare_recording.sh` for the main user recording. It removes numbered frames only when the `.demo-assets` marker proves they are bundled demo files; it refuses to overwrite unmarked frames.
 - Replace `public/brand/appicon-real.png` with the supplied icon.
 - Prefer `scripts/configure_product.py --mode product ... --icon <path>` so the icon and cat-element decision are written together in `product-config.json`.
-- Replace `public/audio/soundtrack.wav` only with supplied or explicitly approved music.
+- Do not replace `public/audio/soundtrack.wav` in demo mode; it is a generated build artifact. Select supplied or explicitly approved music only for a product project.
 - For procedural music, read `references/audio-generation.md`, set `audio-style.json` to `generated`, then run `npm run audio:generate`.
 - For a custom vertical ending, replace the files under `public/ui/user-recordings/mine/` and remove its `.demo-assets` marker after the replacement is complete.
 - Update the storyboard frame map when the new recording does not match the canonical ranges.

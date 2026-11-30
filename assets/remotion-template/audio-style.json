@@ -1,5 +1,11 @@
 {
-  "source": "demo",
+  "source": "demo-canonical",
+  "demo_canonical": {
+    "generator": "tessel-soundtrack",
+    "seed": 7,
+    "cues": "audio-demo-cues.json",
+    "canonical_pcm_sha256_shift2": "ac05780cdbd47e439992a063f75d3409c7cb4ef75db7202a5c604e832c4ed6b0"
+  },
   "generated": {
     "preset": "warm-playful",
     "duration_seconds": 33.0,

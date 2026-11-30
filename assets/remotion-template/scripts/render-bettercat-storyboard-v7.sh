@@ -19,6 +19,7 @@ fi
 
 mkdir -p "$(dirname "$OUT")"
 CAT_MEOW="$(node -p "require('./product-config.json').soundEffects.catMeow ? '1' : '0'")"
+"${PYTHON_BIN:-python3}" "$SCRIPT_DIR/prepare_soundtrack.py"
 
 if [[ "$MODE" == "preview" ]]; then
   npx remotion render BetterCatStoryboardV7 "$TMP/raw.mp4" \

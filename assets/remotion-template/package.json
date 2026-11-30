@@ -11,6 +11,7 @@
     "audio:recommend": "python3 scripts/recommend_audio_style.py",
     "audio:list": "python3 scripts/generate_soundtrack.py --list-presets",
     "audio:generate": "python3 scripts/generate_soundtrack.py --config audio-style.json --output public/audio/soundtrack.wav --force",
+    "audio:prepare": "python3 scripts/prepare_soundtrack.py",
     "render:preview": "bash scripts/render-bettercat-storyboard-v7.sh out/betterMeAndCat-preview.mp4 preview",
     "render:hd": "bash scripts/render-bettercat-storyboard-v7.sh out/betterMeAndCat-hd.mp4 hd",
     "check-sync": "python3 scripts/check-sync.py"

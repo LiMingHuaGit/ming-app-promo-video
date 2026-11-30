@@ -28,4 +28,4 @@ When cat elements are disabled, the template:
 
 This switch does not invent replacement marketing copy. Replace every demo scene line, page label and recording/frame map with user-approved product content before rendering a user-specific preview. The final archive must omit unused cat assets.
 
-Before product rendering, show the soundtrack choice emitted by `configure_product.py`: the default bundled `demo-soundtrack.mp3` plus the App-specific generated-music recommendation. Continue with the default unless the user explicitly chooses generated music.
+Before product rendering, show the App-specific generated soundtrack choice emitted by `configure_product.py`. Product mode writes that recommendation into `audio-style.json`; supplied music requires explicit user selection. Every render refreshes the chosen source and runs static-tonal-hum QA.

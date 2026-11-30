@@ -17,10 +17,10 @@ bash "$SKILL_DIR/scripts/check_environment.sh" --product --generated-audio
 
 - Node.js 18 or newer, npm and npx — required for Remotion installation and rendering.
 - ffmpeg and ffprobe — required for demo materialization, audio mixing, encoding and validation.
-- Python 3 — required for user-product configuration, soundtrack recommendation and generated music; optional only for a pure bundled-demo reproduction.
+- Python 3 — required for demo and product soundtrack generation, product configuration and soundtrack recommendation.
 
-## Optional QA
+## Audio QA
 
-`numpy`, `scipy` and `soundfile` enable audio-lag and true-peak analysis. Without them, rendering can continue, but the final result cannot claim verified sync or true peak.
+`numpy`, `scipy`, `soundfile` and `pyloudnorm` are required for canonical demo synthesis, normalized fingerprint verification, background-music variation, audio-lag and true-peak analysis. Product renders must also reject persistent static tonal hum.
 
 Report all missing dependencies, whether an installer is available, and the concrete impact before installing anything. Do not silently install dependencies. If a required dependency is missing, pause project work until the user authorizes installation or chooses a reduced path. For this machine, use `ming-local-dependency-manager` when available for PATH, proxy and mirror guidance.

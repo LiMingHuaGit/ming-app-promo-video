@@ -103,7 +103,7 @@ Skill 会在编辑或渲染之前先说明缺失的依赖与素材。
 
 - **Demo 复刻**保留毛线球与猫咪开场、猫组件、猫叫、示例图标、示例文案与内置背景音乐。
 - **产品模式**使用用户提供的品牌与录屏。如果猫咪与产品无关，会自动移除猫动画、猫专属文案/组件、猫叫和示例图标。
-- 背景音乐默认使用 `demo-soundtrack.mp3`。开始产品渲染前，Skill 还会根据 App 描述推荐可选的生成音乐风格参数。
+- 快速 Demo 会用确定性合成代码、节拍数据和种子 `7` 重新生成已通过验收的 betterCatAndMe 配乐；产品模式会生成适合 App 的推荐预设。每次渲染都会刷新音轨并拒绝持续静态嗡声。
 
 详细规则见 [product-mode.md](./references/product-mode.md) 与 [audio-generation.md](./references/audio-generation.md)。
 

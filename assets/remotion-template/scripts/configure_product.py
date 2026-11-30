@@ -39,6 +39,8 @@ def main() -> int:
     project = (args.project or Path(__file__).resolve().parent.parent).resolve()
     config_path = project / "product-config.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    audio_style_path = project / "audio-style.json"
+    audio_style = json.loads(audio_style_path.read_text(encoding="utf-8"))
 
     if args.mode == "demo":
         config.update({
@@ -49,6 +51,7 @@ def main() -> int:
             "appIcon": "brand/appicon-real.png",
             "soundEffects": {"catMeow": True},
         })
+        audio_style["source"] = "demo-canonical"
         decision = "keep"
     else:
         if not args.app_name:
@@ -78,7 +81,16 @@ def main() -> int:
             "soundEffects": {"catMeow": has_cat},
         })
 
+        audio = recommendation(
+            args.app_name or "",
+            args.description,
+            project / "audio-presets.json",
+        )
+        audio_style["source"] = "generated"
+        audio_style.setdefault("generated", {})["preset"] = audio["preset"]
+
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    audio_style_path.write_text(json.dumps(audio_style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         "PRODUCT_CONFIGURED"
         f"|mode={config['mode']}"
@@ -88,11 +100,6 @@ def main() -> int:
     )
     if config["mode"] == "product":
         print("NEXT_REQUIRED|replace demo scene copy and page/frame map with user-approved product content")
-        audio = recommendation(
-            args.app_name or "",
-            args.description,
-            project / "audio-presets.json",
-        )
         print(
             "AUDIO_DEFAULT"
             f"|source={audio['default_source']}"
@@ -109,7 +116,16 @@ def main() -> int:
             f"|stereo_width={audio['stereo_width']}"
             f"|reason={audio['reason']}"
         )
-        print("AUDIO_SELECTION|keep_demo_unless_user_selects_generated")
+        print("AUDIO_SELECTION|generated_by_default_for_product")
+    else:
+        demo = audio_style["demo_canonical"]
+        print(
+            "AUDIO_DEFAULT"
+            "|source=demo-canonical"
+            f"|generator={demo['generator']}"
+            f"|seed={demo['seed']}"
+            f"|cues={demo['cues']}"
+        )
     return 0
 
 

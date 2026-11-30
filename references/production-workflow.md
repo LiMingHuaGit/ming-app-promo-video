@@ -9,7 +9,7 @@ Before writing the story, classify the run:
 
 Do not use cat elements as generic decoration for a non-cat product. If classification is ambiguous, ask one concise question.
 
-Before rendering a product preview, state that `demo-soundtrack.mp3` is the default and offer the generated-music recommendation for the App. Include preset, BPM, scale, energy and principal mix parameters. This offer is informational and does not block rendering; use the default unless the user opts in to generation.
+Before rendering a product preview, state the App-specific generated-music default. Include preset, BPM, scale, energy and principal mix parameters. Continue with that generated preset unless the user explicitly selects supplied music.
 
 Generate the project-specific Excalidraw storyboard before implementing the first preview. Preserve the bundled template's camera language by default, replace its product-facing content from the approved page map, and use the generated storyboard as the current visual contract. Read [storyboard-workflow.md](storyboard-workflow.md) for generation, revision and Codex-opening rules.
 
@@ -55,7 +55,8 @@ For 9:16-specific sizing, layout zones, yaw-only rotation and ending-safe-area r
 - Store exact approved copy in `COPY_REVIEW.md`.
 - Preserve requested punctuation styling independently from the rest of the line.
 - Place effects from the picture timeline, not a second handwritten timing list.
-- Keep the default fixed demo track unless the user supplies music or explicitly selects procedural generation. For generated music, record the preset and overrides in the current spec.
+- Product mode uses the recommended generated track by default; demo reproduction regenerates the canonical soundtrack from code, cue map and seed `7`. Record the selected source, preset or canonical generator, seed and overrides in the current spec.
+- Both preview and final render commands must force-refresh the selected track and run static-tonal-hum QA before picture rendering begins.
 - Deliver 48 kHz stereo AAC exactly as long as picture; validate true peak ≤ −1 dBTP.
 
 ## QA
