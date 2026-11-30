@@ -2,7 +2,7 @@
 name: ming-app-promo-video
 description: Build a polished 16:9 or 9:16 Remotion app-promo video from a user-supplied portrait screen recording, app icon, approved copy, and optional audio or character assets. Use for 3D-phone product films like the betterMeAndCat horizontal or vertical promo; do not use for generic non-app videos.
 metadata:
-  version: "1.1.2"
+  version: "1.1.3"
 ---
 
 # Ming App Promo Video
@@ -58,7 +58,7 @@ Before inspecting any image, generate a compressed thumbnail/contact sheet and i
 
 Read [references/storyboard-workflow.md](references/storyboard-workflow.md). Use the bundled `assets/storyboard-template/app-promo-storyboard-template.excalidraw` as the canonical camera-language template. Before editing video code for a user product, derive a nine-scene `STORYBOARD_PLAN.json` in the resolved document/video languages from the supplied recording, product theme, approved copy and feature highlights, then run `scripts/create_storyboard.py` to create a project-specific `.excalidraw` storyboard.
 
-Prefer replacing page names, feature content, headlines and brand lockup while preserving the template's scene order, camera language, phone choreography and visual effects. Change geometry or shot structure only when the user explicitly asks. After creation or revision, automatically open the result in Codex using the Excalidraw integration and attach the editable `.excalidraw` file with `open_in_codex`.
+Prefer replacing page names, feature content, headlines and brand lockup while preserving the template's scene order, camera language, phone choreography and visual effects. Change geometry or shot structure only when the user explicitly asks. After creation or revision, always give the user the editable `.excalidraw` file's absolute path. When available, automatically open it through the Excalidraw integration and attach it with `open_in_codex`. If either entry point is unavailable or a call fails, provide [https://excalidraw.com/](https://excalidraw.com/) and tell the user to open the site and drag or import the saved `.excalidraw` file for review; do not block storyboard review on tool availability.
 
 ## 4. Start the project
 

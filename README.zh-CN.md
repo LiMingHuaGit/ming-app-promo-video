@@ -4,7 +4,7 @@
   </a>
 </div>
 
-当前 Skill 版本：`1.1.2`。每次调用都会检查公开仓库中的 `VERSION`；发现新版本时提醒用户，但不会自动覆盖 cc-switch 真源。
+当前 Skill 版本：`1.1.3`。每次调用都会检查公开仓库中的 `VERSION`；发现新版本时提醒用户，但不会自动覆盖 cc-switch 真源。
 
 <div align="center">
   <h1>ming-app-promo-video</h1>
