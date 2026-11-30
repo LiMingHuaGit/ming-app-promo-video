@@ -28,4 +28,4 @@ When cat elements are disabled, the template:
 
 This switch does not invent replacement marketing copy. Replace every demo scene line, page label and recording/frame map with user-approved product content before rendering a user-specific preview. The final archive must omit unused cat assets.
 
-Before product rendering, show the App-specific generated soundtrack choice emitted by `configure_product.py`. Product mode writes that recommendation into `audio-style.json`; supplied music requires explicit user selection. Every render refreshes the chosen source and runs static-tonal-hum QA.
+Product mode keeps `demo-canonical`: the regenerated 33-second Tessel soundtrack. `configure_product.py` may show an App-specific generated option, but writes it only when the user explicitly confirms it through `--audio-preset`. Supplied music likewise requires explicit selection. Every render refreshes the chosen source and runs audio QA.

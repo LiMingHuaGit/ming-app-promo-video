@@ -1,14 +1,14 @@
 # Procedural Background Music
 
-All modes regenerate music before rendering. Demo reproduction uses the maintained betterCatAndMe/Tessel synthesis code, `audio-demo-cues.json` and seed `7`; product mode uses the App-specific recommended preset.
+All horizontal, vertical, demo and product modes regenerate the maintained 33-second betterMeAndCat/Tessel soundtrack from `audio-demo-cues.json` and seed `7` before rendering. Other generated styles are opt-in only.
 
 ## Offer before product rendering
 
 Before rendering any user-product video, tell the user:
 
-1. The product default is a freshly generated deterministic background track.
-2. The recommended preset and parameters for this App.
-3. Supplied music is used only when explicitly selected.
+1. The default is the regenerated 33-second Tessel soundtrack.
+2. Any App-specific preset is an optional alternative with its parameters shown for review.
+3. Do not change the source unless the user explicitly confirms another generated preset or supplied music.
 
 Generate the recommendation with:
 
@@ -18,7 +18,7 @@ python3 scripts/recommend_audio_style.py \
   --description "Short product description"
 ```
 
-Report `preset`, `bpm`, `scale`, `energy`, `drum_level`, `lead_level` and `stereo_width`, plus the recommendation reason. Do not pause production merely to wait for a music choice: use the recommended generated preset unless the user explicitly selects another source. State the selected source before rendering.
+Report `preset`, `bpm`, `scale`, `energy`, `drum_level`, `lead_level` and `stereo_width`, plus the recommendation reason. Continue with `demo-canonical` unless the user explicitly confirms the alternative. Apply a confirmed generated style with `configure_product.py --audio-preset PRESET`.
 
 Present the offer and recommendation rationale in `document_language`. Preset identifiers and numeric parameters remain unchanged.
 

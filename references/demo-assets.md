@@ -8,7 +8,7 @@ Demo assets are a reproduction fixture, not a default brand kit for unrelated pr
 
 - `public/demo-recordings/main-ui-demo.mp4` — 950 packed frames, 184 × 400, 60 fps. It contains only the main-recording frames referenced by the horizontal or vertical storyboard.
 - `public/demo-recordings/mine-ui-demo.mp4` — 95 frames, 184 × 400, 60 fps. Used by the vertical ending.
-- `audio-style.json`, `audio-demo-cues.json` and `scripts/generate_demo_soundtrack.py` — regenerate the approved 33-second betterCatAndMe soundtrack from code during scaffolding and rendering.
+- `audio-style.json`, `audio-demo-cues.json` and `scripts/generate_demo_soundtrack.py` — regenerate the approved 33-second betterMeAndCat/Tessel soundtrack from code during scaffolding and rendering.
 - `public/brand/appicon-real.png` — 256 px demo icon.
 - The exact cat action frames referenced by both storyboards and the approved meow effect.
 

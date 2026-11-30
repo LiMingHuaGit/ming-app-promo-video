@@ -4,6 +4,8 @@
   </a>
 </div>
 
+Current Skill version: `1.1.0`. Each invocation checks the public `VERSION` file and reports when an update is available; it never updates the cc-switch source automatically.
+
 <div align="center">
   <h1>ming-app-promo-video</h1>
   <p><strong>Turn real app recordings into cinematic 3D launch videos.</strong></p>
@@ -101,9 +103,9 @@ The Skill will report missing dependencies and materials before editing or rende
 
 ## Demo mode vs. product mode
 
-- **Demo reproduction** keeps the yarn-and-cat opening, cat widgets, meow, demo icon, demo copy, and bundled soundtrack.
+- **Demo reproduction** keeps the yarn-and-cat opening, cat widgets, meow, demo icon, demo copy, and canonical regenerated soundtrack.
 - **Product mode** uses the supplied branding and recordings. If cats are not genuinely part of the product, the Skill removes mascot visuals, cat-only copy/widgets, meow audio, and the demo icon automatically.
-- The quick demo regenerates the approved betterCatAndMe soundtrack from deterministic synthesis code, cue data and seed `7`; product mode generates an App-specific preset. Every render refreshes the soundtrack and rejects persistent static tonal hum.
+- Every demo and product path regenerates the approved 33-second betterMeAndCat/Tessel soundtrack from deterministic synthesis code, cue data and seed `7`. A different generated preset is opt-in only. Every render refreshes the soundtrack and rejects persistent static tonal hum.
 
 Read [product-mode.md](./references/product-mode.md) and [audio-generation.md](./references/audio-generation.md) for the maintained behavior.
 

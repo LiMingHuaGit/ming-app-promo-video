@@ -4,7 +4,7 @@ Tessel launch film — soundtrack + sound design, synthesized from scratch.
 
 Adapted from Leonxlnx/claude-launchvideo commit f0906e8 (MIT).
 
-Reads the maintained betterCatAndMe cue map and writes
+Reads the maintained betterMeAndCat/Tessel cue map and writes
 public/audio/soundtrack.wav (48 kHz stereo).
 
 Everything is deterministic (seeded), so re-running reproduces the exact mix.

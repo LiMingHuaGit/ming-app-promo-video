@@ -9,7 +9,7 @@ Before writing the story, classify the run:
 
 Do not use cat elements as generic decoration for a non-cat product. If classification is ambiguous, ask one concise question.
 
-Before rendering a product preview, state the App-specific generated-music default. Include preset, BPM, scale, energy and principal mix parameters. Continue with that generated preset unless the user explicitly selects supplied music.
+Before rendering a product preview, state that the 33-second regenerated Tessel soundtrack is the default. An App-specific generated recommendation may be offered with its parameters, but do not switch unless the user explicitly confirms it.
 
 Generate the project-specific Excalidraw storyboard before implementing the first preview. Preserve the bundled template's camera language by default, replace its product-facing content from the approved page map, and use the generated storyboard as the current visual contract. Read [storyboard-workflow.md](storyboard-workflow.md) for generation, revision and Codex-opening rules.
 
@@ -55,7 +55,7 @@ For 9:16-specific sizing, layout zones, yaw-only rotation and ending-safe-area r
 - Store exact approved copy in `COPY_REVIEW.md`.
 - Preserve requested punctuation styling independently from the rest of the line.
 - Place effects from the picture timeline, not a second handwritten timing list.
-- Product mode uses the recommended generated track by default; demo reproduction regenerates the canonical soundtrack from code, cue map and seed `7`. Record the selected source, preset or canonical generator, seed and overrides in the current spec.
+- Every path uses the canonical 33-second Tessel soundtrack from code, cue map and seed `7` by default. Record any explicitly confirmed alternative source, preset and overrides in the current spec.
 - Both preview and final render commands must force-refresh the selected track and run static-tonal-hum QA before picture rendering begins.
 - Deliver 48 kHz stereo AAC exactly as long as picture; validate true peak ≤ −1 dBTP.
 

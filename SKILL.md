@@ -1,6 +1,8 @@
 ---
 name: ming-app-promo-video
 description: Build a polished 16:9 or 9:16 Remotion app-promo video from a user-supplied portrait screen recording, app icon, approved copy, and optional audio or character assets. Use for 3D-phone product films like the betterMeAndCat horizontal or vertical promo; do not use for generic non-app videos.
+metadata:
+  version: "1.1.0"
 ---
 
 # Ming App Promo Video
@@ -9,7 +11,15 @@ Create a finished, versioned promo rather than only a storyboard or code draft. 
 
 ## 1. Check the environment first
 
-Before inspecting inputs, scaffolding or editing a project, resolve the directory containing this `SKILL.md` as `SKILL_DIR`, then run:
+Before inspecting inputs, scaffolding or editing a project, resolve the directory containing this `SKILL.md` as `SKILL_DIR`. Check the public repository version first:
+
+```bash
+python3 "$SKILL_DIR/scripts/check_skill_update.py"
+```
+
+If it prints `SKILL_UPDATE_AVAILABLE`, tell the user the installed and latest versions plus the repository URL before continuing. Do not update automatically. If the online check is skipped, state that briefly only when it affects confidence; do not block the task.
+
+Then run:
 
 ```bash
 bash "$SKILL_DIR/scripts/check_environment.sh"
@@ -53,9 +63,9 @@ Use `scripts/scaffold_project.sh <destination>` to copy the Remotion/Three.js st
 
 The template contains the production-proven 3D phone renderer, horizontal and vertical compositions, fixed top-chrome screen-slide shader, white/silver flowing-dither shader, render pipelines and validation scripts. It also contains low-resolution main/Mine demo recordings, a demo icon, deterministic music-generation code and cues, the optional Siamese-cat opening hook and meow. `scaffold_project.sh` materializes numbered PNG frames and regenerates the soundtrack automatically, so either composition can render before the user supplies replacement assets.
 
-Demo reproduction regenerates the approved betterCatAndMe soundtrack from the maintained Tessel synthesis code, cue map and seed; it never copies a bundled reference WAV. Product mode defaults to a freshly generated deterministic soundtrack chosen from the App-specific recommendation. Read [references/audio-generation.md](references/audio-generation.md) before product rendering or whenever music changes.
+Every horizontal, vertical, demo and product path defaults to the approved 33-second betterMeAndCat/Tessel soundtrack regenerated from the maintained synthesis code, cue map and seed `7`; it never copies a bundled reference WAV. Read [references/audio-generation.md](references/audio-generation.md) before rendering or whenever music changes.
 
-For every user-product video, run `scripts/recommend_audio_style.py` with the app name and description, then localize its rationale and present the generated default's preset, BPM, scale, energy, drum level, lead level and stereo width. Use supplied music only when the user explicitly selects it. Every preview and final render must refresh `public/audio/soundtrack.wav` from `audio-style.json`; never reuse a stale rendered WAV.
+For every user-product video, state that the default is the regenerated 33-second Tessel soundtrack. You may run `scripts/recommend_audio_style.py` and present an optional App-specific preset with its BPM, scale, energy and mix parameters, but do not switch to it unless the user explicitly confirms. Apply a confirmed preset with `scripts/configure_product.py --audio-preset PRESET`. Every preview and final render must refresh `public/audio/soundtrack.wav`; never reuse a stale rendered WAV.
 
 Choose the format before editing:
 
@@ -69,7 +79,7 @@ Read [references/production-workflow.md](references/production-workflow.md) befo
 1. Write a current-version `SPEC.md` with exact copy, timing, page/frame map, supplied assets, sound cues and must-haves.
 2. Audit the recording through compressed contact sheets. When one or two files combine several features, split them into reviewed feature clips and display the split result before mapping real source frames to Home, feature pages, calendar/recap states and the ending.
 3. Create and open the user-specific Excalidraw storyboard before implementing the first video preview. Treat it as the visual contract for the current revision.
-4. Configure demo/product behavior with `scripts/configure_product.py`, report its generated soundtrack default and parameters to the user, then adapt the video storyboard matching the chosen aspect ratio. Demo mode retains cats and regenerates the canonical soundtrack from code with seed `7` and `audio-demo-cues.json`; an obviously non-cat product removes them automatically.
+4. Configure demo/product behavior with `scripts/configure_product.py`, report the canonical Tessel soundtrack default, then adapt the video storyboard matching the chosen aspect ratio. Demo mode retains cats; an obviously non-cat product removes them automatically. A different generated style requires explicit confirmation and `--audio-preset`.
 5. Keep the supplied recording inside the 3D phone. Do not redraw, recolour or invent app UI.
 6. Keep phone pages neutral white. Apply palette/background treatment only to the outer stage.
 7. Drive every move from `useCurrentFrame()`. Page changes use left/up slides when they support the spatial logic; use a direct cut when screen motion would conflict with device motion.

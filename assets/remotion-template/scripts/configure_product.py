@@ -30,6 +30,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--app-name")
     parser.add_argument("--tagline")
     parser.add_argument("--icon", type=Path)
+    parser.add_argument("--audio-preset", help="Use a non-default generated preset only after explicit user confirmation")
     parser.add_argument("--project", type=Path)
     return parser.parse_args()
 
@@ -86,8 +87,16 @@ def main() -> int:
             args.description,
             project / "audio-presets.json",
         )
-        audio_style["source"] = "generated"
-        audio_style.setdefault("generated", {})["preset"] = audio["preset"]
+        if args.audio_preset:
+            presets = json.loads((project / "audio-presets.json").read_text(encoding="utf-8"))
+            if args.audio_preset not in presets:
+                raise SystemExit(f"unknown --audio-preset: {args.audio_preset}")
+            audio_style["source"] = "generated"
+            audio_style.setdefault("generated", {})["preset"] = args.audio_preset
+            audio_selection = f"generated-confirmed:{args.audio_preset}"
+        else:
+            audio_style["source"] = "demo-canonical"
+            audio_selection = "demo-canonical-default"
 
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     audio_style_path.write_text(json.dumps(audio_style, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -100,11 +109,18 @@ def main() -> int:
     )
     if config["mode"] == "product":
         print("NEXT_REQUIRED|replace demo scene copy and page/frame map with user-approved product content")
-        print(
-            "AUDIO_DEFAULT"
-            f"|source={audio['default_source']}"
-            f"|asset={audio['default_asset']}"
-        )
+        demo = audio_style["demo_canonical"]
+        if args.audio_preset:
+            print(f"AUDIO_SELECTED|source=generated|preset={args.audio_preset}|confirmation=explicit")
+        else:
+            print(
+                "AUDIO_DEFAULT"
+                "|source=demo-canonical"
+                f"|generator={demo['generator']}"
+                f"|seed={demo['seed']}"
+                f"|cues={demo['cues']}"
+                "|duration=33.0"
+            )
         print(
             "AUDIO_GENERATED_OPTION"
             f"|preset={audio['preset']}"
@@ -116,7 +132,9 @@ def main() -> int:
             f"|stereo_width={audio['stereo_width']}"
             f"|reason={audio['reason']}"
         )
-        print("AUDIO_SELECTION|generated_by_default_for_product")
+        print(f"AUDIO_SELECTION|{audio_selection}")
+        if not args.audio_preset:
+            print("AUDIO_OVERRIDE_REQUIRES_CONFIRMATION|rerun_with=--audio-preset PRESET")
     else:
         demo = audio_style["demo_canonical"]
         print(

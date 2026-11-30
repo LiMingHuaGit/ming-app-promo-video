@@ -70,9 +70,9 @@ def recommendation(app_name: str, description: str, presets_path: Path) -> dict:
     preset_name, reason = recommend_style(f"{app_name} {description}")
     preset = presets[preset_name]
     return {
-        "default_source": "generated",
+        "default_source": "demo-canonical",
         "default_asset": "public/audio/soundtrack.wav",
-        "generated_optional": False,
+        "generated_optional": True,
         "preset": preset_name,
         "bpm": preset["bpm"],
         "scale": preset["scale"],
@@ -120,7 +120,7 @@ def main() -> int:
             f"|stereo_width={result['stereo_width']}"
             f"|reason={result['reason']}"
         )
-        print("AUDIO_SELECTION|generated_by_default_for_product")
+        print("AUDIO_SELECTION|demo_canonical_by_default; generated_preset_requires_explicit_confirmation")
     return 0
 
 
