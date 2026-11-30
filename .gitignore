@@ -11,6 +11,7 @@ node_modules/
 dist/
 out/
 coverage/
+.wrangler/
 
 assets/remotion-template/node_modules/
 assets/remotion-template/out/

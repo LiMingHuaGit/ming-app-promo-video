@@ -17,4 +17,10 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ming-app-promo-video.liminghua.fyi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ming-app-promo-video.liminghua.fyi/en/" />
   </url>
+  <url>
+    <loc>https://ming-app-promo-video.liminghua.fyi/analysis/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -108,6 +108,9 @@ button, input, textarea { font: inherit; }
 .vertical-card > div { grid-template-columns: 54px 1fr; }
 .vertical-card > div p { grid-column: 2; }
 .vertical-card video { max-height: 640px; object-fit: contain; }
+.case-study-card { grid-column: 1 / -1; box-shadow: 10px 10px 0 #d9c8c4; }
+.case-study-card > div { grid-template-columns: 120px minmax(180px, .8fr) minmax(260px, 1.2fr); }
+.case-study-card video { max-height: 720px; object-fit: contain; }
 
 .workflow { max-width: none; color: var(--white); background: var(--ink); }
 .workflow > * { max-width: calc(var(--max) - 5rem); margin-inline: auto; }
@@ -179,6 +182,7 @@ button, input, textarea { font: inherit; }
   .section-heading { grid-template-columns: .42fr 1.2fr; }
   .section-heading > p:last-child { grid-column: 2; }
   .showcase-grid { grid-template-columns: 1fr; }
+  .case-study-card { grid-column: auto; }
   .vertical-card { display: grid; grid-template-columns: 1fr 320px; }
   .vertical-card > div { border-bottom: 0; border-right: 1px solid var(--ink); }
   .inputs, .open-source { grid-template-columns: 1fr; }
@@ -209,6 +213,7 @@ button, input, textarea { font: inherit; }
   .section-heading h2, .inputs-copy h2, .source-copy h2 { font-size: clamp(2.7rem, 13vw, 4.8rem); }
   .video-card > div { grid-template-columns: 54px 1fr; }
   .video-card > div p { grid-column: 2; }
+  .case-study-card > div { grid-template-columns: 84px 1fr; }
   .vertical-card { display: flex; }
   .vertical-card > div { border-right: 0; border-bottom: 1px solid var(--ink); }
   .workflow > * { max-width: none; }
