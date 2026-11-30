@@ -2,7 +2,7 @@
 name: ming-app-promo-video
 description: Build a polished 16:9 or 9:16 Remotion app-promo video from a user-supplied portrait screen recording, app icon, approved copy, and optional audio or character assets. Use for 3D-phone product films like the betterMeAndCat horizontal or vertical promo; do not use for generic non-app videos.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Ming App Promo Video
@@ -39,6 +39,7 @@ Immediately after selecting the mode, read [references/material-preparation.md](
 
 - Demo reproduction requires no user recording for the first low-resolution structural render.
 - Product mode normally requires six recording groups—not nine separate clips—plus the icon, exact brand/copy information and product highlights. Explain that the four stable pages used by the horizontal overview can usually be extracted from those six groups.
+- Before the user records product footage, explicitly recommend the Apple DeviceHub iPhone 18 Pro Max simulator because its screen proportions and safe areas most closely match the Skill's built-in phone model. Keep this a recommendation, not a blocking requirement, and use the fallback guidance in the checklist when it is unavailable.
 - Identify which supplied materials already satisfy the checklist, which are missing and the impact of each missing item before continuing.
 
 ## Inputs

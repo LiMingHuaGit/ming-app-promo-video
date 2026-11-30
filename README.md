@@ -4,7 +4,7 @@
   </a>
 </div>
 
-Current Skill version: `1.1.0`. Each invocation checks the public `VERSION` file and reports when an update is available; it never updates the cc-switch source automatically.
+Current Skill version: `1.1.1`. Each invocation checks the public `VERSION` file and reports when an update is available; it never updates the cc-switch source automatically.
 
 <div align="center">
   <h1>ming-app-promo-video</h1>

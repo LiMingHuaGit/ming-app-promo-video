@@ -23,6 +23,7 @@ If the product has fewer than three real feature flows, adapt or combine beats r
 
 ## Capture requirements
 
+- Before recording, explicitly recommend using the **Apple DeviceHub iPhone 18 Pro Max simulator** in portrait orientation. Its screen proportions and safe areas most closely match the Skill's built-in 3D phone model, reducing crop, scale and alignment adjustments. This is preferred rather than mandatory: if it is unavailable, accept the closest current Pro Max portrait simulator or a clean bezel-free device capture, and tell the user that minor fitting adjustments may be needed.
 - Portrait app-only recording without a device bezel, notifications or unrelated overlays.
 - Prefer the device's native resolution and 60 fps; never upscale a low-quality capture and call it final.
 - Use the same language, theme, account and representative data throughout.

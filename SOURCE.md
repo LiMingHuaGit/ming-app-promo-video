@@ -8,7 +8,7 @@
 - Creator: Ming
 - Source reference: Derived from the approved betterMeAndCat horizontal r12 and vertical r6 Remotion productions and the user-provided nine-scene Excalidraw storyboard.
 - Repository: https://github.com/LiMingHuaGit/ming-app-promo-video
-- Version: 1.1.0
+- Version: 1.1.1
 - Checked on: 2026-11-30
 
 ## Evidence
@@ -30,3 +30,4 @@
 - `scripts/generate_demo_soundtrack.py` and `audio-demo-cues.json` adapt the MIT-licensed soundtrack generator and cue map from `Leonxlnx/claude-launchvideo` commit `f0906e8`; the Skill stores code and parameters, not the generated WAV.
 - A public open-source GitHub repository now mirrors the maintained local Skill; the installed cc-switch entry remains a user-created local source rather than a GitHub import.
 - Every invocation runs a non-mutating check against the public repository `VERSION` file and reports newer versions without updating automatically.
+- Material preparation explicitly recommends portrait recording with the Apple DeviceHub iPhone 18 Pro Max simulator because it most closely matches the built-in 3D phone geometry; the recommendation remains non-blocking when that simulator is unavailable.
