@@ -12,6 +12,7 @@ dist/
 out/
 coverage/
 .wrangler/
+.playwright-cli/
 
 assets/remotion-template/node_modules/
 assets/remotion-template/out/
