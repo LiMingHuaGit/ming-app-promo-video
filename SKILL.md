@@ -3,7 +3,7 @@ name: ming-app-promo-video
 description: Build a polished 16:9 or 9:16 Remotion app-promo video from a user-supplied portrait screen recording, app icon, approved copy, and optional audio or character assets. Use for 3D-phone product films like the betterMeAndCat horizontal or vertical promo; do not use for generic non-app videos.
 ---
 
-# App Promo Video
+# Ming App Promo Video
 
 Create a finished, versioned promo rather than only a storyboard or code draft. Preserve supplied UI pixels, icon artwork and copy exactly.
 

@@ -1,4 +1,4 @@
 interface:
-  display_name: "App Promo Video"
+  display_name: "Ming App Promo Video"
   short_description: "从 App 录屏、图标与文案制作横屏或竖屏 3D 手机宣传视频"
   default_prompt: "Use $ming-app-promo-video to turn my app recording, icon, and copy into a polished horizontal or vertical 3D phone promo video."
